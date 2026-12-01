@@ -1,0 +1,7 @@
+# Always LF: Prettier and some tests expect it, also on Windows checkouts.
+* text=auto eol=lf
+# Shell scripts and git hooks must keep LF endings or bash fails on Windows checkouts.
+*.sh            text eol=lf
+.githooks/*     text eol=lf
+.claude/locks   text eol=lf
+.claude/acs-done.txt text eol=lf

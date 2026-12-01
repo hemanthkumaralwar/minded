@@ -278,3 +278,63 @@ Path aliases change based on build mode to load platform-specific code.
 - This is the UI expression of the minimalism principle in *Conceptual
   Fundamentals* - a quiet, uncluttered surface keeps cognitive load low and
   upholds the calm, never-striving premise.
+
+## Workflow
+
+The project overview above is the "what this is". Who uses it: people fighting
+doom-scrolling on Chrome/Firefox, Android, and iOS; if it breaks, their pause
+stops appearing or their local data is lost.
+
+### Commands
+
+- Run: `cd extension && npm start` (extension), `npm run startDroid` (Android)
+- Fast tests: `cd extension && npx jest path/to/file.spec.ts`
+- Gate: `bash scripts/gate.sh` (the only definition of "done")
+- Real flow: `cd extension && npm run build`, then load `extension/dist/` as an unpacked extension in Chrome
+
+### Architecture
+
+- Entry points: see "Key Entry Points" above
+- Data: no server or database; all data is local via the dataInterface (`src/dataInterface/{extension|android|ios}/`)
+- External services: none at runtime (no telemetry); Capacitor 7 for mobile shells
+- Config and secrets: release secrets live in GitHub Actions secrets only (see `RELEASING.md`)
+
+### Conventions
+
+- Layout: shared UI in `extension/src/shared/`, platform code in `extension/src/{android,ios,pages}/`, native Android in `android/`
+- Naming: `camelCase.ts` helpers, `PascalCase.tsx` components; tests `*.spec.ts` / `*.test.ts`
+- Tests: unit next to code or in `__tests__/` under `extension/src/`; acceptance in `extension/tests/acceptance/` (Jest, test names start with the ID, e.g. "AC-3: ...")
+- Errors: TBD (decided in BRIEF)
+- Logging: TBD (decided in BRIEF)
+
+### Rules
+
+1. A step is done only when `bash scripts/gate.sh` passes. Quote the PASS/FAIL
+   and GATE lines from `.gate/last.log` verbatim. Never retype or summarize
+   test output.
+2. Tests listed in `.claude/locks` are read-only. If one is wrong, stop and
+   ask. Never delete, skip, `.only`, or weaken a test to make it pass.
+3. Never invent APIs, flags, config keys or paths. Check the installed version
+   (lockfile, `--help`, installed source) or run it.
+4. No new dependency without asking. Pin exact versions; commit the lockfile.
+5. Stay in scope. Unrelated problems go under "Noticed" in `.workflow/PLAN.md`,
+   not in the diff.
+6. Existing conventions win. Read nearby code and the callers of anything you
+   change before writing.
+7. Never modify `scripts/gate.sh`, `scripts/lock.sh`, `.claude/`, `.githooks/`
+   or `.github/`, except by running `scripts/lock.sh`. Never use
+   `--no-verify`.
+8. Validate untrusted input at the boundary. Secrets come from env or a secret
+   store. No secrets or PII in logs.
+9. Every network call has a timeout. Retry only idempotent operations, with a
+   bound and backoff. Never swallow an exception.
+10. Don't hand-write fakes of third-party APIs. Use a sandbox, a container, or
+    a recorded real response.
+11. Record decisions, deviations and new risks in `.workflow/DECISIONS.md`
+    before ticking a step.
+12. No application code until the UI is approved: if `.workflow/BRIEF.md` says
+    "UI: yes", `.workflow/mockup/APPROVED.md` must exist, and only the human
+    writes it. The mockup is a throwaway reference: never copy it into the app
+    or import from it. Differences from it go in `.workflow/DECISIONS.md`.
+13. `.workflow/` is local working notes and is git-ignored. Never commit it,
+    and never put anything the app needs at runtime in it.

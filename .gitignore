@@ -13,7 +13,6 @@ dist/
 .claude/agents
 .claude/commands
 .claude/skills
-.claude/hooks
 
 .vscode
 
@@ -25,3 +24,9 @@ dist/
 # Landing page lives in a separate repository (johannesjo/minded-landing-page)
 /landing-page/
 /output/playwright/
+
+# Production workflow kit
+.gate/
+
+# Local workflow notes (brief, plan, decisions, mock UI). Never pushed.
+.workflow/

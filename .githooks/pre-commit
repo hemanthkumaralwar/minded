@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Runs the gate before every commit. Enable once per clone:
+#   git config core.hooksPath .githooks
+# Note: the gate checks the working tree, not only staged changes.
+exec bash "$(git rev-parse --show-toplevel)/scripts/gate.sh"

@@ -124,11 +124,7 @@ export const BrainDump = (props: {
         onSuccess={(answer) => submit(answer.val.toString())}
       />
       <div class={styles.activityActions}>
-        <Btn
-          outline
-          disabled={isSubmitting()}
-          onClick={() => submit(text())}
-        >
+        <Btn outline disabled={isSubmitting()} onClick={() => submit(text())}>
           Done
         </Btn>
       </div>

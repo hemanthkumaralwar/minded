@@ -1,0 +1,10 @@
+# Changes to these paths need a human code-owner review.
+# Enable "Require review from Code Owners" in branch protection for main.
+
+/scripts/gate.sh        @hemanthkumaralwar
+/scripts/lock.sh        @hemanthkumaralwar
+/.claude/               @hemanthkumaralwar
+/.githooks/             @hemanthkumaralwar
+/.github/               @hemanthkumaralwar
+/extension/tests/acceptance/ @hemanthkumaralwar
+/CLAUDE.md              @hemanthkumaralwar
